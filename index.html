@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan - Aisyiyah Smartlife</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f8fafc; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Estetika Tambahan */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .section-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        /* ================================================================= */
+        /* KONFIGURASI CETAK (PRINT) - OPTIMASI UNTUK EXPORT PDF YANG RAPI */
+        /* ================================================================= */
+        @media print {
+            @page {
+                margin: 1.5cm;
+            }
+            
+            /* Paksa browser mencetak warna background (penting untuk tip box) */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: white !important;
+                color: #1e293b !important;
+                font-size: 11pt !important;
+            }
+
+            /* Sembunyikan semua elemen UI Navigasi & Interaktif */
+            .no-print, nav, aside, footer, button {
+                display: none !important;
+            }
+
+            /* Main konten menjadi full width */
+            main {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Hilangkan shadow dan border berlebih pada mode print */
+            .section-card {
+                box-shadow: none !important;
+                border: none !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                border-radius: 0 !important;
+                padding: 1rem 0 2rem 0 !important;
+                margin-bottom: 1rem !important;
+                transform: none !important;
+            }
+
+            /* Cegah gambar atau bagian penting terpotong di tengah halaman */
+            .print-break-inside-avoid, img, figure, .faq-item {
+                page-break-inside: avoid !important;
+            }
+            h2, h3, h4 {
+                page-break-after: avoid !important;
+            }
+
+            /* Styling gambar saat di-print */
+            img {
+                max-width: 70% !important; /* Diperkecil agar muat 1 halaman */
+                margin: 1rem auto !important;
+                display: block !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 12px !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700">
+
+    <!-- Top Navigation -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-500 p-2 rounded-xl text-white shadow-lg shadow-brand-500/30">
+                        <i data-lucide="book-open" class="h-5 w-5"></i>
+                    </div>
+                    <span class="font-heading font-bold text-xl tracking-tight text-slate-800">Aisyiyah Care</span>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row gap-10">
+        
+        <!-- Sidebar Menu (Kiri) -->
+        <aside class="w-full md:w-1/4 lg:w-1/5 flex-shrink-0 hidden md:block no-print">
+            <div class="sticky top-28 space-y-1 text-sm font-medium text-slate-500">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 px-3">Daftar Isi</p>
+                
+                <a href="#pendahuluan" class="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                    <i data-lucide="info" class="w-4 h-4"></i> Pendahuluan
+                </a>
+                <a href="#simbol" class="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> Simbol & Tombol
+                </a>
+                <a href="#akses" class="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i> Daftar & Masuk
+                </a>
+                
+                <div class="pt-3 pb-1">
+                    <a href="#fitur" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-brand-600 bg-brand-50 font-semibold transition-colors">
+                        <i data-lucide="star" class="w-4 h-4"></i> Panduan Fitur
+                    </a>
+                    <div class="pl-6 mt-1 border-l-2 border-slate-100 ml-5 space-y-1">
+                        <a href="#jadwal" class="block py-2 px-3 rounded-lg hover:text-brand-600 hover:bg-white">4.1 Jadwal</a>
+                        <a href="#quran" class="block py-2 px-3 rounded-lg hover:text-brand-600 hover:bg-white">4.2 My Quran</a>
+                        <a href="#umkm" class="block py-2 px-3 rounded-lg hover:text-brand-600 hover:bg-white">4.3 UMKM & Donasi</a>
+                    </div>
+                </div>
+                
+                <a href="#faq" class="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors mt-2">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i> FAQ
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="w-full md:w-3/4 lg:w-4/5 space-y-8">
+
+            <!-- Bumper/Hero Banner & Tombol Export -->
+            <div class="relative bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                <!-- Elemen Dekoratif -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-50 rounded-full blur-3xl -mr-20 -mt-20 z-0 no-print"></div>
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-blue-50 rounded-full blur-2xl -ml-10 -mb-10 z-0 no-print"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-xs font-semibold uppercase tracking-wide mb-4">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                            Buku Panduan Resmi
+                        </div>
+                        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">User Manual Aisyiyah</h1>
+                        <p class="text-slate-500 text-lg max-w-xl">Pusat bantuan terlengkap untuk memandu Ibu/Bapak menggunakan ekosistem aplikasi Smartlife.</p>
+                    </div>
+                    
+                    <!-- Tombol Ajaib: Export PDF -->
+                    <!-- <button onclick="window.print()" class="no-print group relative inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-6 py-3.5 rounded-2xl font-semibold shadow-lg shadow-slate-900/20 hover:shadow-xl hover:bg-slate-800 hover:-translate-y-0.5 transition-all w-full md:w-auto">
+                        <i data-lucide="printer" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        <span>Export ke PDF</span>
+                        <div class="absolute inset-0 h-full w-full rounded-2xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </button> -->
+                </div>
+            </div>
+
+            <!-- 1. Pendahuluan -->
+            <section id="pendahuluan" class="section-card bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-brand-50 text-brand-600 rounded-2xl w-14 h-14 flex items-center justify-center text-2xl font-heading font-bold shrink-0">1</div>
+                    <h2 class="font-heading text-2xl font-bold text-slate-900">Pendahuluan</h2>
+                </div>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    Selamat datang di aplikasi <strong>Aisyiyah Smartlife</strong>. Buku panduan ini dibuat khusus untuk membantu Ibu/Bapak anggota maupun simpatisan Aisyiyah dalam menggunakan aplikasi kami sehari-hari. Kami telah merancang langkah-langkah di bawah ini sesederhana mungkin agar mudah diikuti, bahkan bagi pemula.
+                </p>
+            </section>
+
+            <!-- 2. Simbol dan Tombol -->
+            <section id="simbol" class="section-card bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-brand-50 text-brand-600 rounded-2xl w-14 h-14 flex items-center justify-center text-2xl font-heading font-bold shrink-0">2</div>
+                    <h2 class="font-heading text-2xl font-bold text-slate-900">Mengenal Simbol & Tombol</h2>
+                </div>
+                <p class="text-slate-600 mb-8 text-lg">Sebelum memulai, mari kenali beberapa tombol penting yang akan sering muncul di layar Anda:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Item 1 -->
+                    <div class="print-break-inside-avoid flex items-start gap-4 p-5 bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl border border-slate-100">
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 text-brand-500 shrink-0">
+                            <i data-lucide="settings" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Ikon Gerigi(pengaturan)</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Digunakan untuk masuk ke menu pengaturan pada sebuah halaman/fitur.</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="print-break-inside-avoid flex items-start gap-4 p-5 bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl border border-slate-100">
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 text-amber-500 shrink-0">
+                            <i data-lucide="bell" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Ikon Lonceng (Notifikasi)</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Digunakan untuk menghidupkan sebuah pengingat pada sebuah fitur.</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="print-break-inside-avoid flex items-start gap-4 p-5 bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl border border-slate-100">
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 text-blue-500 shrink-0">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Ikon Kaca Pembesar</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Digunakan untuk mencari nama kegiatan, surat Al-Quran, atau UMKM.</p>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="print-break-inside-avoid flex items-start gap-4 p-5 bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl border border-slate-100">
+                        <div class="bg-brand-500 p-2.5 rounded-xl shadow-md shadow-brand-500/20 text-white shrink-0">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Tombol Tambah (+)</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Tombol ini berfungsi untuk membuat data baru seperti jadwal kegiatan baru atau menambah UMKM.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Daftar & Masuk -->
+            <section id="akses" class="section-card bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="bg-brand-50 text-brand-600 rounded-2xl w-14 h-14 flex items-center justify-center text-2xl font-heading font-bold shrink-0">3</div>
+                    <h2 class="font-heading text-2xl font-bold text-slate-900">Cara Daftar & Masuk Aplikasi</h2>
+                </div>
+
+                <!-- Sub 3.1 -->
+                <div class="mb-14 print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="text-brand-500">3.1.</span> Pengguna Baru (Register)
+                    </h3>
+                    <div class="bg-slate-50/80 p-6 rounded-2xl border border-slate-100 mb-6">
+                        <ol class="list-decimal pl-5 space-y-3 text-slate-600 marker:text-brand-500 marker:font-bold">
+                            <li>Buka aplikasi <strong>Aisyiyah Smartlife</strong> di HP (lewati halaman <em>Splashscreen</em>).</li>
+                            <li>Pada Halaman Login, perhatikan bagian bawah dan klik teks <span class="font-semibold text-brand-600">"Belum punya akun? Daftar di sini"</span>.</li>
+                            <li>Pada Halaman Register, isikan <strong>Nama Lengkap, Email, Kata Sandi, dan Pilih Desa/Ranting</strong>.</li>
+                            <li>Klik tombol <span class="font-semibold text-brand-600">"Daftar"</span>. Jika berhasil, Anda akan diarahkan ke Beranda.</li>
+                        </ol>
+                    </div>
+                    
+                    <figure class="mt-6 border border-slate-100 bg-white p-3 rounded-2xl shadow-sm">
+                        <img src="1.png" alt="Panduan Registrasi" class="w-full max-w-xl mx-auto rounded-xl">
+                        <figcaption class="text-center text-sm font-medium text-slate-400 mt-4 pb-2">Gambar 3.1: Alur pendaftaran akun baru</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Sub 3.2 -->
+                <div class="mb-14 print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="text-brand-500">3.2.</span> Anggota Terdaftar (Login)
+                    </h3>
+                    <div class="bg-slate-50/80 p-6 rounded-2xl border border-slate-100 mb-6">
+                        <ol class="list-decimal pl-5 space-y-3 text-slate-600 marker:text-brand-500 marker:font-bold">
+                            <li>Pada halaman awal, ketikkan <strong>Alamat Email</strong> dan <strong>Kata Sandi</strong> Anda.</li>
+                            <li>Klik tombol hijau <strong>"Masuk"</strong>. Anda akan diarahkan ke Halaman Home.</li>
+                        </ol>
+                    </div>
+
+                    <figure class="mt-6 border border-slate-100 bg-white p-3 rounded-2xl shadow-sm">
+                        <img src="4.png" alt="Panduan Login" class="w-full max-w-xl mx-auto rounded-xl">
+                        <figcaption class="text-center text-sm font-medium text-slate-400 mt-4 pb-2">Gambar 3.2: Alur login anggota</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Sub 3.3 -->
+                <div class="print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="text-brand-500">3.3.</span> Masuk Sebagai Tamu
+                    </h3>
+                    <div class="bg-slate-50/80 p-6 rounded-2xl border border-slate-100 flex gap-4 items-start">
+                        <div class="bg-white p-3 rounded-xl shadow-sm text-slate-400 shrink-0">
+                            <i data-lucide="user" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-600 mb-3">Bagi masyarakat umum, klik saja tombol <strong>"Masuk sebagai Tamu"</strong> di layar awal.</p>
+                            <p class="text-sm text-slate-500">Tamu akan langsung diarahkan untuk menikmati fitur Islami (seperti <em>My Quran, Ensiklopedi Hadist, Jadwal Sholat</em>) secara gratis tanpa perlu membuat akun.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Panduan Fitur Utama -->
+            <section id="fitur" class="section-card bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="bg-brand-50 text-brand-600 rounded-2xl w-14 h-14 flex items-center justify-center text-2xl font-heading font-bold shrink-0">4</div>
+                    <h2 class="font-heading text-2xl font-bold text-slate-900">Panduan Fitur Aplikasi</h2>
+                </div>
+
+                <!-- 4.1 Jadwal -->
+                <div id="jadwal" class="mb-16 scroll-mt-28 print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-brand-600 mb-2">4.1. Jadwal Kegiatan</h3>
+                    <p class="text-slate-500 mb-6">Membantu agar tidak ketinggalan acara rutin Aisyiyah.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white border border-brand-100 shadow-sm shadow-brand-100/50 rounded-2xl p-6 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-brand-500"></div>
+                            <h4 class="font-bold text-slate-800 mb-3 flex items-center">
+                                <i data-lucide="eye" class="w-5 h-5 mr-2 text-brand-500"></i> Melihat Kegiatan
+                            </h4>
+                            <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-600">
+                                <li>Di Beranda, klik menu <strong>"Jadwal Kegiatan"</strong>.</li>
+                                <li>Pilih dan klik salah satu kartu acara.</li>
+                                <li>Anda dapat melihat detail waktu dan lokasi acara secara akurat.</li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-white border border-blue-100 shadow-sm shadow-blue-100/50 rounded-2xl p-6 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-slate-800 flex items-center">
+                                    <i data-lucide="plus-circle" class="w-5 h-5 mr-2 text-blue-500"></i> Buat Kegiatan
+                                </h4>
+                                <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Pengurus</span>
+                            </div>
+                            <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-600">
+                                <li>Klik tombol bulat <strong>"+"</strong> hijau di pojok kanan bawah <em>(Lihat panah 1 di gambar bawah)</em>.</li>
+                                <li>Isi form Nama Kegiatan, Lokasi, dan Tanggal.</li>
+                                <li>Klik tombol <strong>"Simpan"</strong>.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <figure class="border border-slate-100 bg-slate-50/50 p-4 rounded-3xl shadow-sm">
+                        <img src="2.png" alt="Jadwal Kegiatan" class="w-full max-w-2xl mx-auto rounded-2xl">
+                        <figcaption class="text-center text-sm font-medium text-slate-400 mt-4 pb-1">Gambar 4.1: Antarmuka Jadwal Kegiatan & Form Tambah</figcaption>
+                    </figure>
+                </div>
+
+                <hr class="border-slate-100 mb-10">
+
+                <!-- 4.2 My Quran -->
+                <div id="quran" class="mb-16 scroll-mt-28 print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-brand-600 mb-2">4.2. Fasilitas Ibadah (My Quran)</h3>
+                    <p class="text-slate-500 mb-6">Membaca Al-Quran dengan praktis langsung di genggaman Anda.</p>
+                    
+                    <div class="bg-slate-50/80 p-6 rounded-2xl border border-slate-100 mb-6">
+                        <ol class="list-decimal pl-5 space-y-3 text-slate-600 marker:text-brand-500 marker:font-bold">
+                            <li>Di halaman Beranda, klik menu utama <strong>"My Quran"</strong>.</li>
+                            <li>Daftar 114 Surah akan muncul. Silakan klik Surah yang ingin dibaca.</li>
+                        </ol>
+                    </div>
+                    
+                    <!-- Tip Box Aesthetic -->
+                    <div class="bg-amber-50/80 border border-amber-200/60 rounded-2xl p-5 flex items-start gap-4 shadow-sm shadow-amber-100/50">
+                        <div class="bg-white p-2 rounded-xl shadow-sm shrink-0 mt-0.5">
+                            <i data-lucide="zap" class="w-5 h-5 text-amber-500 fill-amber-500/20"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-amber-900 mb-2">Trik Pintasan (Shortcut)</h4>
+                            <img src="5.jpg" alt="Panduan Login" class="w-full max-w-xl mx-auto rounded-xl">    
+                            <ul class="space-y-2 text-sm text-amber-800/80">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                    Untuk kembali ke ayat terakhir, klik <strong>ikon catatan</strong> di bagian atas.
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                    Untuk melihat daftar surah favorit, klik <strong>ikon Bookmark</strong>.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-slate-100 mb-10">
+
+                <!-- 4.3 UMKM -->
+                <div id="umkm" class="scroll-mt-28 print-break-inside-avoid">
+                    <h3 class="font-heading text-xl font-bold text-brand-600 mb-6">4.3. Katalog UMKM & Donasi</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <!-- UMKM Column -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 mb-2 border-b border-slate-100 pb-3">
+                                <i data-lucide="store" class="w-5 h-5 text-brand-500"></i>
+                                <h4 class="font-bold text-slate-800 text-lg">Panduan UMKM</h4>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden group hover:border-brand-300 transition-colors">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-400 group-hover:bg-brand-500 transition-colors"></div>
+                                <h5 class="font-bold text-slate-800 text-sm mb-1">Melihat Detail Produk</h5>
+                                <p class="text-sm text-slate-500">Klik tombol bulat hijau <strong>"->"</strong> pada kartu produk <em>(Lihat panah 1)</em> untuk membuka Halaman Detail.</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden group hover:border-blue-300 transition-colors">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-400 group-hover:bg-blue-500 transition-colors"></div>
+                                <h5 class="font-bold text-slate-800 text-sm mb-1 flex items-center justify-between">
+                                    Tambah UMKM
+                                    <span class="bg-blue-50 text-blue-600 text-[10px] px-2 py-0.5 rounded uppercase font-bold">Pengurus</span>
+                                </h5>
+                                <p class="text-sm text-slate-500">Klik ikon <strong>"+"</strong> di pojok kanan atas <em>(Lihat panah 2)</em>, isi info dan upload foto usaha.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Donasi Column -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 mb-2 border-b border-slate-100 pb-3">
+                                <i data-lucide="heart-handshake" class="w-5 h-5 text-rose-500"></i>
+                                <h4 class="font-bold text-slate-800 text-lg">Kirim Donasi</h4>
+                            </div>
+                            <div class="bg-rose-50/50 p-5 rounded-xl border border-rose-100">
+                                <ol class="list-decimal pl-4 space-y-3 text-sm text-slate-600 marker:text-rose-500 marker:font-bold">
+                                    <li>Pilih menu <strong>"Info Donasi"</strong> di Beranda.</li>
+                                    <li>Pilih program sedekah yang dituju & catat nomor rekening resmi.</li>
+                                    <li>Transfer melalui bank/ATM.</li>
+                                    <li>Klik tombol <strong>"Konfirmasi via WhatsApp"</strong> untuk mengirim foto bukti transfer ke Admin secara otomatis.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <figure class="border border-slate-100 bg-slate-50/50 p-4 rounded-3xl shadow-sm">
+                        <img src="3.png" alt="Alur UMKM" class="w-full max-w-2xl mx-auto rounded-2xl">
+                        <figcaption class="text-center text-sm font-medium text-slate-400 mt-4 pb-1">Gambar 4.3: Tata letak katalog UMKM dan fungsi Tambah UMKM</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 5. FAQ -->
+            <!-- 5. FAQ -->
+            <section id="faq" class="section-card bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="bg-brand-50 text-brand-600 rounded-2xl w-14 h-14 flex items-center justify-center text-2xl font-heading font-bold shrink-0">5</div>
+                    <h2 class="font-heading text-2xl font-bold text-slate-900">FAQ (Tanya Jawab)</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="faq-item group border border-slate-200 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors">
+                        <div class="bg-slate-50/50 px-6 py-5 font-bold text-slate-800 flex items-start gap-4">
+                            <div class="bg-white p-1 rounded-md shadow-sm border border-slate-100 shrink-0 mt-0.5 group-hover:text-brand-500 transition-colors">
+                                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            </div>
+                            <span class="pt-0.5">Kenapa suara audio Quran saya tiba-tiba mati saat layar HP redup?</span>
+                        </div>
+                        <div class="px-6 py-5 text-slate-600 bg-white border-t border-slate-100 pl-16 leading-relaxed text-sm sm:text-base">
+                            Pastikan HP terhubung dengan koneksi internet. Jika HP dalam mode hemat baterai (<em>Battery Saver</em>) yang sangat ketat, proses latar belakang (seperti pemutar suara) terkadang dimatikan paksa oleh sistem operasi HP secara otomatis untuk menghemat daya baterai.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-item group border border-slate-200 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors">
+                        <div class="bg-slate-50/50 px-6 py-5 font-bold text-slate-800 flex items-start gap-4">
+                            <div class="bg-white p-1 rounded-md shadow-sm border border-slate-100 shrink-0 mt-0.5 group-hover:text-brand-500 transition-colors">
+                                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            </div>
+                            <span class="pt-0.5">Mengapa saya tidak melihat ikon "+" pada menu UMKM?</span>
+                        </div>
+                        <div class="px-6 py-5 text-slate-600 bg-white border-t border-slate-100 pl-16 leading-relaxed text-sm sm:text-base">
+                            Tombol tambah UMKM (plus hijau) hanya akan muncul jika Anda login dengan jabatan sebagai <strong>Pengurus Cabang</strong> atau <strong>Ranting</strong>. Anggota biasa hanya diberi akses untuk melihat katalog dan menghubungi penjual.
+                        </div>
+                    </div>
+
+                    <!-- Q3 (Baru) -->
+                    <div class="faq-item group border border-slate-200 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors">
+                        <div class="bg-slate-50/50 px-6 py-5 font-bold text-slate-800 flex items-start gap-4">
+                            <div class="bg-white p-1 rounded-md shadow-sm border border-slate-100 shrink-0 mt-0.5 group-hover:text-brand-500 transition-colors">
+                                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            </div>
+                            <span class="pt-0.5">Apa yang menjadi pembeda saat setiap tingkatan pengurus membuat kegiatan?</span>
+                        </div>
+                        <div class="px-6 py-5 text-slate-600 bg-white border-t border-slate-100 pl-16 leading-relaxed text-sm sm:text-base">
+                            Perbedaannya terletak pada <strong>Badge (Label) Wilayah / Daerah / Cabang / Ranting</strong>. Badge tersebut akan secara otomatis tersemat pada data kegiatan yang Anda buat, menyesuaikan dengan tingkat jabatan kepengurusan Anda saat ini.
+                        </div>
+                    </div>
+
+                    <!-- Q4 (Baru) -->
+                    <div class="faq-item group border border-slate-200 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors">
+                        <div class="bg-slate-50/50 px-6 py-5 font-bold text-slate-800 flex items-start gap-4">
+                            <div class="bg-white p-1 rounded-md shadow-sm border border-slate-100 shrink-0 mt-0.5 group-hover:text-brand-500 transition-colors">
+                                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            </div>
+                            <span class="pt-0.5">Bagaimana jika saya ingin mengubah peran (role) jabatan saya di aplikasi?</span>
+                        </div>
+                        <div class="px-6 py-5 text-slate-600 bg-white border-t border-slate-100 pl-16 leading-relaxed text-sm sm:text-base">
+                            Untuk menjaga keamanan data organisasi, perubahan status peran (*role*) tidak dapat diubah sendiri. Silakan hubungi <strong>Kantor Aisyiyah terdekat</strong> untuk memverifikasi dan mengubah status peran Anda di dalam sistem.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-12 no-print border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="bg-slate-800/80 p-3 rounded-2xl mb-5 shadow-inner border border-slate-700">
+                <i data-lucide="leaf" class="w-7 h-7 text-brand-400"></i>
+            </div>
+            <h4 class="font-heading text-white text-xl font-bold mb-3 tracking-wide">Aisyiyah Smartlife</h4>
+            <p class="text-sm max-w-md mx-auto mb-6 text-slate-500 leading-relaxed">Pusat bantuan yang didesain secara elegan untuk memandu proses adaptasi teknologi dan kelancaran kegiatan anggota.</p>
+            <div class="text-xs font-medium text-slate-600 bg-slate-800 px-4 py-2 rounded-full border border-slate-700/50">
+                &copy; 2026 Tim Pengembang UMM &bull; Modul Praktikum SPM
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init JS for Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
